@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | エムズシステム (M's System)</title>
+    <style>
+        /* ベーススタイル */
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー簡易表示 */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #444;
+        }
+
+        /* Zone A: 検索エリア */
+        .search-area {
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .search-area h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .search-box {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .search-box input {
+            width: 80%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        .search-box button {
+            width: 20%;
+            padding: 12px;
+            background-color: #666;
+            color: #fff;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* Zone B: PICK UP (攻めのFAQ) */
+        .pickup-section {
+            background-color: #fffbf0; /* 注意を引く薄いベージュ/ゴールド */
+            border: 2px solid #e0d0b0;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 50px;
+        }
+        .pickup-title {
+            text-align: center;
+            color: #8a6d3b;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .pickup-title::before, .pickup-title::after {
+            content: "★";
+            color: #d4af37;
+        }
+        
+        /* FAQアイテム共通スタイル */
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .question {
+            font-weight: bold;
+            font-size: 18px;
+            color: #222;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .question::before {
+            content: "Q.";
+            color: #d4af37;
+            font-size: 20px;
+            margin-right: 10px;
+            font-weight: 900;
+        }
+        .answer {
+            font-size: 16px;
+            color: #444;
+            margin-left: 35px; /* Qの文字分インデント */
+        }
+        .answer strong {
+            color: #d9534f; /* 結論を強調 */
+            background: linear-gradient(transparent 70%, #ffcccc 70%);
+        }
+
+        /* Zone C: カテゴリー別 (守りのFAQ含む) */
+        .category-header {
+            background-color: #333;
+            color: #fff;
+            padding: 15px 20px;
+            font-size: 18px;
+            border-radius: 4px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .category-header:hover {
+            background-color: #444;
+        }
+        .category-content {
+            padding: 10px 20px;
+            display: block; /* JSで切り替え想定ですが、今回は表示用にブロック */
+        }
+        .category-content.collapsed {
+            display: none; /* 閉じた状態のシミュレーション */
+        }
+        
+        /* ボタン風リンク */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .nav-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: #eee;
+        }
+        .nav-btn.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>SUPPORT & FAQ</h1>
+        <p>よくあるご質問・サポート</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="search-area">
+        <h2>キーワードから探す</h2>
+        <div class="search-box">
+            <input type="text" placeholder="例：接続方法、修理、テレビ...">
+            <button>検索</button>
+        </div>
+        <br>
+        <div class="category-nav">
+            <a href="#" class="nav-btn active">初めての方・特徴</a>
+            <a href="#" class="nav-btn">機種の選び方</a>
+            <a href="#" class="nav-btn">接続・設置</a>
+            <a href="#" class="nav-btn">注文・配送</a>
+            <a href="#" class="nav-btn">修理・保証</a>
+        </div>
+    </section>
+
+    <section class="pickup-section">
+        <div class="pickup-title">初めての方へ・注目のQ&A</div>
+
+        <div class="faq-item">
+            <div class="question">長時間のテレワークやBGMとして使っても、聴き疲れしませんか？</div>
+            <div class="answer">
+                <strong>はい、聴き疲れしにくいのが最大の特徴です。</strong><br>
+                従来のスピーカーは音が直線的に飛ぶため鼓膜への圧迫感がありますが、エムズシステムの波動スピーカーは空間全体を包み込むように音が自然に広がるため、長時間聴いていてもストレスがありません。在宅ワークのBGMや、一日中音楽を流すカフェやオフィスにも最適です。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">広いリビングや店舗でも、スピーカー1台で大丈夫ですか？</div>
+            <div class="answer">
+                <strong>はい、基本的には1台で十分です。</strong><br>
+                音が減衰しにくい性質を持っているため、例えばMS1001シリーズであれば、6畳のお部屋から広めのリビング、さらにはカフェやレストランのようなホール空間まで、たった1台で隅々まで豊かな音を満たすことができます。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">アパートやマンションでも使えますか？（音漏れについて）</div>
+            <div class="answer">
+                <strong>はい、集合住宅でも安心してお使いいただけます。</strong><br>
+                音が床や壁を伝って響く「振動」が極めて少ない構造のため、近隣への音漏れを心配せずにクリアな音を楽しめます。また、小さな音量でも音が痩せずにはっきりと聴こえるため、夜間のリスニングにも適しています。
+            </div>
+        </div>
+    </section>
+
+    <div class="category-header">① 特徴・ライフスタイル ▼</div>
+    <div class="category-content">
+        <div class="faq-item">
+            <div class="question">スピーカーの正面（スイートスポット）に座らないと、いい音で聴こえませんか？</div>
+            <div class="answer">
+                <strong>いいえ、部屋のどこにいても同じような良質な音が楽しめます。</strong><br>
+                一般的なスピーカーは左右の真ん中で聴く必要がありますが、エムズシステムは360度均等に音が広がる技術を採用しています。キッチンで料理をしていても、ソファで横になっていても、部屋の隅にいても、心地よい音が届きます。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">音楽を流すと、家族の会話やテレビの邪魔になりませんか？</div>
+            <div class="answer">
+                <strong>いいえ、会話の邪魔になりません。</strong><br>
+                音が空間に溶け込むように広がるため、近くの人と話をしていても、音楽が会話を遮ることがありません。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">機械的なデザインが苦手なのですが、インテリアに馴染みますか？</div>
+            <div class="answer">
+                <strong>はい、まるで「家具」や「オブジェ」のように空間に馴染みます。</strong><br>
+                無機質な黒い箱ではなく、温かみのある円筒形のフォルムと、紙や木などの自然素材を使用しています。
+            </div>
+        </div>
+    </div>
+
+    <div class="category-header" style="background-color: #666;">② 機種の選び方・違い (クリックで開く) ▶</div>
+    <div class="category-content collapsed">
+        <p>※ここには「MS1001とRS0802の違い」などが格納されます。</p>
+    </div>
+
+    <div class="category-header" style="background-color: #666;">③ 接続・設置・周辺機器 (クリックで開く) ▶</div>
+    <div class="category-content collapsed">
+        <p>※ここには「アンプとの接続方法」「Bluetoothについて」などが格納されます。</p>
+    </div>
+
+    <div class="category-header" style="background-color: #666;">④ 故障・修理・保証 (クリックで開く) ▶</div>
+    <div class="category-content collapsed">
+        <p>※ここには「故障かな？と思ったら」などが格納されます。</p>
+    </div>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "エムズシステムのスピーカーは、長時間のテレワークやBGMでも聴き疲れしませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、聴き疲れしにくいのが最大の特徴です..."
+      }
+    }
+    /* ...その他のJSONデータが続きます... */
+  ]
+}
+</script>
+
+</body>
+</html>
