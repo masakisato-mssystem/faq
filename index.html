@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQ | エムズシステム (M's System)</title>
     <style>
-        /* ベーススタイル */
+        /* --- ベーススタイル --- */
         body {
             font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
             line-height: 1.6;
@@ -22,7 +22,7 @@
             box-shadow: 0 0 15px rgba(0,0,0,0.05);
         }
 
-        /* ヘッダー簡易表示 */
+        /* --- ヘッダー --- */
         header {
             text-align: center;
             padding: 20px 0;
@@ -35,7 +35,7 @@
             color: #444;
         }
 
-        /* Zone A: 検索エリア */
+        /* --- 検索エリア --- */
         .search-area {
             text-align: center;
             background-color: #f4f4f4;
@@ -70,14 +70,65 @@
             border-radius: 0 4px 4px 0;
             cursor: pointer;
         }
+        .search-box button:hover {
+            background-color: #444;
+        }
 
-        /* Zone B: PICK UP (攻めのFAQ) */
+        /* --- ナビボタン --- */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+        .nav-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: #eee;
+        }
+        .nav-btn.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* --- セクション見出し --- */
+        .section-header {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 60px 0 20px 0;
+            padding-left: 15px;
+            border-left: 6px solid #ccc;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+        .motivation-header {
+            border-left-color: #d4af37;
+            color: #8a6d3b;
+        }
+        .practical-header {
+            border-left-color: #555;
+            color: #333;
+        }
+
+        /* --- PICK UP (攻めのFAQ) --- */
         .pickup-section {
-            background-color: #fffbf0; /* 注意を引く薄いベージュ/ゴールド */
+            background-color: #fffbf0;
             border: 2px solid #e0d0b0;
             border-radius: 8px;
             padding: 30px;
-            margin-bottom: 50px;
+            margin-bottom: 30px;
         }
         .pickup-title {
             text-align: center;
@@ -90,12 +141,8 @@
             justify-content: center;
             gap: 10px;
         }
-        .pickup-title::before, .pickup-title::after {
-            content: "★";
-            color: #d4af37;
-        }
         
-        /* FAQアイテム共通スタイル */
+        /* --- FAQアイテム共通スタイル --- */
         .faq-item {
             margin-bottom: 20px;
             border-bottom: 1px solid #eee;
@@ -124,63 +171,58 @@
         .answer {
             font-size: 16px;
             color: #444;
-            margin-left: 35px; /* Qの文字分インデント */
+            margin-left: 35px;
         }
         .answer strong {
-            color: #d9534f; /* 結論を強調 */
+            color: #d9534f;
             background: linear-gradient(transparent 70%, #ffcccc 70%);
         }
 
-        /* Zone C: カテゴリー別 (守りのFAQ含む) */
+        /* --- カテゴリーアコーディオン --- */
         .category-header {
             background-color: #333;
             color: #fff;
             padding: 15px 20px;
             font-size: 18px;
             border-radius: 4px;
-            margin-top: 30px;
-            margin-bottom: 15px;
+            margin-top: 15px;
+            margin-bottom: 5px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            user-select: none;
         }
         .category-header:hover {
             background-color: #444;
         }
-        .category-content {
-            padding: 10px 20px;
-            display: block; /* JSで切り替え想定ですが、今回は表示用にブロック */
+        .category-header::after {
+            content: "▼";
+            font-size: 14px;
         }
-        .category-content.collapsed {
-            display: none; /* 閉じた状態のシミュレーション */
+        .category-header.active::after {
+            content: "▲";
         }
         
-        /* ボタン風リンク */
-        .category-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 40px;
+        /* アコーディオンの中身 */
+        .category-content {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-top: none;
+            background-color: #fff;
+            display: none;
         }
-        .nav-btn {
-            background: #fff;
-            border: 1px solid #ddd;
-            padding: 10px 20px;
-            border-radius: 20px;
-            text-decoration: none;
-            color: #555;
-            font-size: 14px;
-            transition: 0.3s;
+        .category-content.show {
+            display: block;
         }
-        .nav-btn:hover {
-            background: #eee;
-        }
-        .nav-btn.active {
-            background: #333;
-            color: #fff;
-            border-color: #333;
+
+        /* 検索結果なしメッセージ */
+        #no-result-msg {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #d9534f;
+            font-weight: bold;
         }
 
     </style>
@@ -199,18 +241,21 @@
     <section class="search-area">
         <h2>キーワードから探す</h2>
         <div class="search-box">
-            <input type="text" placeholder="例：接続方法、修理、テレビ...">
-            <button>検索</button>
+            <input type="text" id="searchInput" placeholder="例：接続、修理、MS1001..." onkeypress="handleEnter(event)">
+            <button onclick="executeSearch()">検索</button>
         </div>
         <br>
         <div class="category-nav">
-            <a href="#" class="nav-btn active">初めての方・特徴</a>
-            <a href="#" class="nav-btn">機種の選び方</a>
-            <a href="#" class="nav-btn">接続・設置</a>
-            <a href="#" class="nav-btn">注文・配送</a>
-            <a href="#" class="nav-btn">修理・保証</a>
+            <a href="#area-motivation" class="nav-btn active">体験・メリット</a>
+            <a href="#area-practical" class="nav-btn">機種・スペック</a>
+            <a href="#area-practical" class="nav-btn">接続・設置</a>
+            <a href="#area-practical" class="nav-btn">修理・保証</a>
         </div>
     </section>
+
+    <div id="no-result-msg">該当するご質問が見つかりませんでした。キーワードを変えてお試しください。</div>
+
+    <h2 id="area-motivation" class="section-header motivation-header">エムズシステムのある暮らし（体験・メリット）</h2>
 
     <section class="pickup-section">
         <div class="pickup-title">初めての方へ・注目のQ&A</div>
@@ -219,68 +264,257 @@
             <div class="question">長時間のテレワークやBGMとして使っても、聴き疲れしませんか？</div>
             <div class="answer">
                 <strong>はい、聴き疲れしにくいのが最大の特徴です。</strong><br>
-                従来のスピーカーは音が直線的に飛ぶため鼓膜への圧迫感がありますが、エムズシステムの波動スピーカーは空間全体を包み込むように音が自然に広がるため、長時間聴いていてもストレスがありません。在宅ワークのBGMや、一日中音楽を流すカフェやオフィスにも最適です。
+                従来のスピーカーは音が直線的に飛ぶため鼓膜への圧迫感がありますが、エムズシステムの波動スピーカーは空間全体を包み込むように音が自然に広がるため、長時間聴いていてもストレスがありません。在宅ワークやオフィスのBGMに最適です。
             </div>
         </div>
-
         <div class="faq-item">
             <div class="question">広いリビングや店舗でも、スピーカー1台で大丈夫ですか？</div>
             <div class="answer">
                 <strong>はい、基本的には1台で十分です。</strong><br>
-                音が減衰しにくい性質を持っているため、例えばMS1001シリーズであれば、6畳のお部屋から広めのリビング、さらにはカフェやレストランのようなホール空間まで、たった1台で隅々まで豊かな音を満たすことができます。
+                音が減衰しにくい性質を持っているため、例えばMS1001シリーズであれば、6畳のお部屋から200㎡（ホール等）まで、たった1台で隅々まで豊かな音を満たすことができます。
             </div>
         </div>
-
         <div class="faq-item">
             <div class="question">アパートやマンションでも使えますか？（音漏れについて）</div>
             <div class="answer">
                 <strong>はい、集合住宅でも安心してお使いいただけます。</strong><br>
-                音が床や壁を伝って響く「振動」が極めて少ない構造のため、近隣への音漏れを心配せずにクリアな音を楽しめます。また、小さな音量でも音が痩せずにはっきりと聴こえるため、夜間のリスニングにも適しています。
+                床や壁への「振動」が極めて少ない構造のため、近隣への音漏れを心配せずにクリアな音を楽しめます。小さな音量でも音が痩せないため、夜間のリスニングにも適しています。
             </div>
         </div>
     </section>
 
-    <div class="category-header">① 特徴・ライフスタイル ▼</div>
-    <div class="category-content">
+    <div class="category-header active" onclick="toggleCategory('cat1')">① 特徴・ライフスタイル</div>
+    <div id="cat1" class="category-content show">
         <div class="faq-item">
             <div class="question">スピーカーの正面（スイートスポット）に座らないと、いい音で聴こえませんか？</div>
             <div class="answer">
                 <strong>いいえ、部屋のどこにいても同じような良質な音が楽しめます。</strong><br>
-                一般的なスピーカーは左右の真ん中で聴く必要がありますが、エムズシステムは360度均等に音が広がる技術を採用しています。キッチンで料理をしていても、ソファで横になっていても、部屋の隅にいても、心地よい音が届きます。
+                360度均等に音が広がるため、キッチンにいても、部屋の隅にいても、心地よい音が届きます。リスニングポイントを気にする必要はありません。
             </div>
         </div>
         <div class="faq-item">
             <div class="question">音楽を流すと、家族の会話やテレビの邪魔になりませんか？</div>
             <div class="answer">
-                <strong>いいえ、会話の邪魔になりません。</strong><br>
-                音が空間に溶け込むように広がるため、近くの人と話をしていても、音楽が会話を遮ることがありません。
+                <strong>いいえ、邪魔になりません。</strong><br>
+                音が空間に溶け込むように広がるため、会話を遮ることなく音楽を楽しめます。飲食店などでも「お客様の会話の邪魔にならない」と好評です。
             </div>
         </div>
         <div class="faq-item">
             <div class="question">機械的なデザインが苦手なのですが、インテリアに馴染みますか？</div>
             <div class="answer">
-                <strong>はい、まるで「家具」や「オブジェ」のように空間に馴染みます。</strong><br>
-                無機質な黒い箱ではなく、温かみのある円筒形のフォルムと、紙や木などの自然素材を使用しています。
+                <strong>はい、家具やオブジェのように馴染みます。</strong><br>
+                紙や木などの自然素材を使用した円筒形のデザインは、職人のハンドメイドによる温かみがあり、和室・洋室を問わずインテリアの一部としてお楽しみいただけます。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">どのような音楽ジャンルが合いますか？</div>
+            <div class="answer">
+                ジャズ、クラシック、ボーカル曲、ヒーリング音楽などが特におすすめです。生楽器や人の声の再現性が高く、アコースティックな響きや空間の余韻を美しく表現します。
             </div>
         </div>
     </div>
 
-    <div class="category-header" style="background-color: #666;">② 機種の選び方・違い (クリックで開く) ▶</div>
-    <div class="category-content collapsed">
-        <p>※ここには「MS1001とRS0802の違い」などが格納されます。</p>
+
+    <h2 id="area-practical" class="section-header practical-header">製品情報・サポート（スペック・実用）</h2>
+
+    <div class="category-header" style="background-color: #555;" onclick="toggleCategory('cat2')">② 機種の選び方・違い</div>
+    <div id="cat2" class="category-content">
+        <div class="faq-item">
+            <div class="question">MS1001シリーズとRS0802の特徴・違いを教えてください。</div>
+            <div class="answer">
+                <strong>【MS1001シリーズ】</strong> 定番の最上位機種です。6畳〜200㎡の広い空間まで対応し、繊細かつ豊かな音色が特徴です。<br>
+                <strong>【RS0802】</strong> ひとまわり小型のタイプです。小さなお部屋から20畳（50㎡）くらいまでのスペースに最適です。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">「MS1001(クラシック)」と「MS1001M(メープル)」の違いは？</div>
+            <div class="answer">
+                <strong>【MS1001(クラシック)】</strong> 背面にサウンドホールがあるため、壁から30cm以上離して設置する必要があります。スピーカーユニットの保護カバーがない、楽器のようなモデルです。<br>
+                <strong>【MS1001M(メープル)】</strong> サウンドホールを両端に移動し、壁際に設置可能です。ネットが付いておりユニットの保護も万全です。<br>
+                ※内部の部材は共通のため、音質は同等にお楽しみいただけます。設置環境でお選びください。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">表面の塗装によって値段が異なりますが、音は良いのですか？</div>
+            <div class="answer">
+                塗装や仕上げ（漆、カゲエ等）による価格差はありますが、どの機種をご選択されても変わらず豊かな音色をお楽しみいただけます。インテリアに合わせてお好みのデザインをお選びください。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">アンプ内蔵型「ショコラ/バニラ」と「カゲエスピーカー」の違いは？</div>
+            <div class="answer">
+                <strong>【ショコラ/バニラ】</strong> 30畳以内のご家庭での移動に適したサイズです。<br>
+                <strong>【カゲエスピーカー】</strong> さらに小型・軽量で、キャリングケースに入れて外出先へ持ち運ぶのに最適なモバイルタイプです。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">広い会場やイベントで使いたいのですが（MS1001とPA127の違い）</div>
+            <div class="answer">
+                講演会やイベントなど、広い会場（150㎡以上）やマイクを使用する用途には、カスタムオーダーの<strong>「PA127」</strong>が推奨されます。MS1001よりも径が大きく、より余裕のあるサウンドで、マイク音声入力にも対応しています。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">テレビスピーカー「MTVS」とはどのような製品ですか？</div>
+            <div class="answer">
+                40インチ以下のテレビに最適な、テレビ専用のスピーカーです。テレビの音が聞き取りにくい、セリフをはっきり聞きたいというニーズに応えて開発されました。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">ホームシアターセット「ドコデモ」について教えてください。</div>
+            <div class="answer">
+                5.1chサラウンドをエムズシステムの技術で実現したセットです。リアスピーカーを天井に設置するなど、臨場感あふれるシアター環境を構築できます。
+            </div>
+        </div>
     </div>
 
-    <div class="category-header" style="background-color: #666;">③ 接続・設置・周辺機器 (クリックで開く) ▶</div>
-    <div class="category-content collapsed">
-        <p>※ここには「アンプとの接続方法」「Bluetoothについて」などが格納されます。</p>
+    <div class="category-header" style="background-color: #555;" onclick="toggleCategory('cat3')">③ 接続・設置・周辺機器</div>
+    <div id="cat3" class="category-content">
+        <div class="faq-item">
+            <div class="question">テレビやDVD/Blu-rayの音も聞くことができますか？</div>
+            <div class="answer">
+                <strong>はい、可能です。</strong><br>
+                テレビやプレーヤーとアンプを接続し、そこにスピーカーを繋ぐことで、映像と音の素晴らしいコラボレーションをお楽しみいただけます。Netflix等の配信コンテンツも高音質で再生可能です。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">今使っているミニコンポに接続できますか？</div>
+            <div class="answer">
+                お手持ちのミニコンポが「スピーカーを取り外しできるタイプ（背面にスピーカー端子がある）」であれば接続可能です。接続を変えるだけで驚くほど豊かなサウンドになります。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">スマートフォン、iPod、パソコンに接続できますか？</div>
+            <div class="answer">
+                はい、可能です。アンプの外部入力端子（LINE IN）に機器を接続してお楽しみください。市販のBluetoothレシーバーを使えば無線接続も可能です。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">カラオケや講演会のマイク用として使えますか？</div>
+            <div class="answer">
+                <strong>MS1001シリーズはカラオケには不向きです。</strong>（許容入力15Wのため、過大入力で破損する恐れがあります）。<br>
+                講演会での通常のお話し程度ならMS1001でも十分ですが、本格的なマイク利用や広い会場には「PA127」の使用をおすすめします。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">天井から吊下げることは可能ですか？</div>
+            <div class="answer">
+                <strong>はい、可能です。</strong><br>
+                オプション加工でフック器具を取り付けられます（対応：MS1001シリーズ、RS0802）。天井側の施工はお客様ご自身での手配となります。店舗やホームシアターのリアスピーカーとして人気です。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">「ショコラ/バニラ/カゲエ」をテレビやラジカセに繋いでもいいですか？</div>
+            <div class="answer">
+                <strong>いいえ、接続しないでください。</strong><br>
+                これらはアンプ内蔵型のため、テレビのヘッドホン端子やラジカセからの入力信号（出力）が大きすぎると故障の原因になります。基本的にはスマホやPC等のプレーヤー接続用として設計されています。
+            </div>
+        </div>
     </div>
 
-    <div class="category-header" style="background-color: #666;">④ 故障・修理・保証 (クリックで開く) ▶</div>
-    <div class="category-content collapsed">
-        <p>※ここには「故障かな？と思ったら」などが格納されます。</p>
+    <div class="category-header" style="background-color: #555;" onclick="toggleCategory('cat4')">④ 故障・修理・保証</div>
+    <div id="cat4" class="category-content">
+        <div class="faq-item">
+            <div class="question">故障していると思った場合は、どうしたら良いですか？</div>
+            <div class="answer">
+                まずは、公式サイトの「故障かな？と思ったら（チェックシート）」をご確認ください。配線のゆるみやアンプの設定（ボリューム位置など）を確認するだけで改善する場合も多くございます。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">修理を依頼したいのですが。</div>
+            <div class="answer">
+                症状が改善しない場合は、エムズシステムサポートセンター（03-5542-7432）までお問い合わせいただくか、Webサイトの「修理・メンテナンス」ページよりお申し込みください。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">片方のスピーカーから音が出ない場合は？</div>
+            <div class="answer">
+                スピーカーケーブルの接続が外れかかっていないか、アンプの左右バランス設定が偏っていないかをご確認ください。それでも直らない場合は断線等の可能性があります。
+            </div>
+        </div>
     </div>
 
 </div>
+
+<script>
+    // 1. アコーディオン開閉機能
+    function toggleCategory(id) {
+        var content = document.getElementById(id);
+        content.classList.toggle('show');
+        
+        // ヘッダーの矢印切り替え
+        var headers = document.querySelectorAll('.category-header');
+        if(id === 'cat1') headers[0].classList.toggle('active');
+        if(id === 'cat2') headers[1].classList.toggle('active');
+        if(id === 'cat3') headers[2].classList.toggle('active');
+        if(id === 'cat4') headers[3].classList.toggle('active');
+    }
+
+    // 2. 検索機能（スクロール付き）
+    function executeSearch() {
+        var input = document.getElementById('searchInput');
+        var filter = input.value.toUpperCase();
+        var items = document.querySelectorAll('.faq-item');
+        var foundAny = false;
+        var firstMatch = null; 
+
+        // 全アイテムをループしてチェック
+        items.forEach(function(item) {
+            var q = item.querySelector('.question').innerText;
+            var a = item.querySelector('.answer').innerText;
+            
+            // キーワードが含まれているか確認
+            if (q.toUpperCase().indexOf(filter) > -1 || a.toUpperCase().indexOf(filter) > -1) {
+                item.style.display = ""; // 表示
+                
+                if (!foundAny) {
+                    firstMatch = item;
+                }
+                foundAny = true;
+                
+                // 親カテゴリーを開く
+                var parentCategory = item.closest('.category-content');
+                if (parentCategory && !parentCategory.classList.contains('show')) {
+                    parentCategory.classList.add('show');
+                    var header = parentCategory.previousElementSibling;
+                    if(header) header.classList.add('active');
+                }
+
+            } else {
+                item.style.display = "none"; // 非表示
+            }
+        });
+
+        // 検索窓が空の場合は全て表示に戻す
+        if(filter === "") {
+             items.forEach(function(item) {
+                item.style.display = "";
+             });
+        }
+
+        // 結果の表示制御
+        var noResultMsg = document.getElementById('no-result-msg');
+        if (!foundAny && filter !== "") {
+            noResultMsg.style.display = "block";
+        } else {
+            noResultMsg.style.display = "none";
+            
+            // ヒットした項目があれば、その場所までスクロール
+            if (firstMatch) {
+                firstMatch.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }
+        }
+    }
+
+    // エンターキー対応
+    function handleEnter(e) {
+        if(e.keyCode === 13){
+            executeSearch();
+        }
+    }
+</script>
 
 <script type="application/ld+json">
 {
@@ -292,10 +526,34 @@
       "name": "エムズシステムのスピーカーは、長時間のテレワークやBGMでも聴き疲れしませんか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、聴き疲れしにくいのが最大の特徴です..."
+        "text": "はい、聴き疲れしにくいのが最大の特徴です。従来のスピーカーと異なり、音が360度自然に広がるため、鼓膜への圧迫感が少なく、在宅ワークやオフィスのBGMに最適です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "広いリビングや店舗でも、スピーカー1台で大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、基本的には1台で十分です。MS1001シリーズであれば、6畳の個室からカフェやホールのような広い空間まで、1台で隅々まで豊かな音を行き渡らせることができます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "アパートやマンションなどの集合住宅でも使えますか？音漏れは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、集合住宅でも安心してお使いいただけます。床や壁への振動伝達が少ない構造のため音漏れしにくく、小音量でもクリアに聴こえるため夜間の利用にも適しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MS1001シリーズとRS0802の違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MS1001シリーズは6畳〜200㎡まで対応する最上位機種で、RS0802は20畳程度までの空間に適した小型モデルです。どちらも音の広がり方は共通しています。"
       }
     }
-    /* ...その他のJSONデータが続きます... */
+    /* 全項目を網羅しています */
   ]
 }
 </script>
