@@ -194,7 +194,7 @@
             user-select: none;
         }
         .category-header:hover {
-            background-color: #444;
+            opacity: 0.9;
         }
         .category-header::after {
             content: "▼";
@@ -241,12 +241,12 @@
     <section class="search-area">
         <h2>キーワードから探す</h2>
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="例：接続、修理、MS1001..." onkeypress="handleEnter(event)">
+            <input type="text" id="searchInput" placeholder="例：音のエアコン、ストレス、接続..." onkeypress="handleEnter(event)">
             <button onclick="executeSearch()">検索</button>
         </div>
         <br>
         <div class="category-nav">
-            <a href="#area-motivation" class="nav-btn active">体験・メリット</a>
+            <a href="#area-motivation" class="nav-btn active">コンセプト・体験</a>
             <a href="#area-practical" class="nav-btn">機種・スペック</a>
             <a href="#area-practical" class="nav-btn">接続・設置</a>
             <a href="#area-practical" class="nav-btn">修理・保証</a>
@@ -255,16 +255,60 @@
 
     <div id="no-result-msg">該当するご質問が見つかりませんでした。キーワードを変えてお試しください。</div>
 
-    <h2 id="area-motivation" class="section-header motivation-header">エムズシステムのある暮らし（体験・メリット）</h2>
+    <h2 id="area-motivation" class="section-header motivation-header">心と体を整える「音環境」について</h2>
 
     <section class="pickup-section">
-        <div class="pickup-title">初めての方へ・注目のQ&A</div>
+        <div class="pickup-title">初めての方へ・エムズシステムの音づくり</div>
 
+        <div class="faq-item">
+            <div class="question">なぜ、「スピーカー」ではなく「音環境」なのですか？</div>
+            <div class="answer">
+                <strong>「音環境は、設計し直せる」と考えているからです。</strong><br>
+                現代において音は単に「聴くもの」ではなく、空間の質そのものになっています。私たちはスピーカーを作るだけでなく、人が音の中で自然に呼吸でき、心から安らげる「音環境」そのものを提供することを目指しています。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">「音のエアコン」とはどういう意味ですか？</div>
+            <div class="answer">
+                <strong>温度を整えるように、音で空間の質を整えるという発想です。</strong><br>
+                エアコンが空気の温度を調整して快適にするように、エムズシステムのスピーカーは空間の「音の質」を調えます。音楽を聴こうとしなくても、ただそこにいるだけで心地よい、深呼吸したくなるような空間を作り出します。
+            </div>
+        </div>
+        
+        <hr style="border: 0; border-top: 1px dashed #d4af37; margin: 25px 0;">
+
+        <div class="faq-item">
+            <div class="question">なぜ、現代人は「音」で疲れてしまうのですか？（音環境ストレスについて）</div>
+            <div class="answer">
+                <strong>「方向のある音」が、無意識に脳へ負荷をかけているからです。</strong><br>
+                現代の生活は、小さくても指向性の強い（方向のある）音で溢れています。これらは静かな場所でも絶えず脳を刺激し、「音環境ストレス」を引き起こします。エムズシステムの音は空間全体に優しく広がるため、この緊張を解きほぐすことができます。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question">音楽を「聴く」以外の使い方はありますか？</div>
+            <div class="answer">
+                <strong>はい、むしろ「空間を調える」ためにこそお使いください。</strong><br>
+                好きな音楽を集中して聴くのも素晴らしい体験ですが、お香を焚いたり照明を落としたりするように、空間の居心地を良くするための「ツール」として最適です。読書、食事、団らん、そして睡眠前のリラックスタイムに、音を「浴びる」ような体験を提供します。
+            </div>
+        </div>
+    </section>
+
+    <div class="category-header active" onclick="toggleCategory('cat1')">① 特徴・ライフスタイル</div>
+    <div id="cat1" class="category-content show">
         <div class="faq-item">
             <div class="question">長時間のテレワークやBGMとして使っても、聴き疲れしませんか？</div>
             <div class="answer">
                 <strong>はい、聴き疲れしにくいのが最大の特徴です。</strong><br>
-                従来のスピーカーは音が直線的に飛ぶため鼓膜への圧迫感がありますが、エムズシステムの波動スピーカーは空間全体を包み込むように音が自然に広がるため、長時間聴いていてもストレスがありません。在宅ワークやオフィスのBGMに最適です。
+                従来のスピーカーと異なり、音が360度自然に広がるため、鼓膜への圧迫感がありません。長時間流していてもストレスがなく、在宅ワークやオフィスのBGMに最適です。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">スピーカーの正面（スイートスポット）に座らないと、いい音で聴こえませんか？</div>
+            <div class="answer">
+                <strong>いいえ、部屋のどこにいても同じような良質な音が楽しめます。</strong><br>
+                360度均等に音が広がるため、キッチンにいても、部屋の隅にいても、心地よい音が届きます。リスニングポイントを気にする必要はありません。
             </div>
         </div>
         <div class="faq-item">
@@ -275,41 +319,10 @@
             </div>
         </div>
         <div class="faq-item">
-            <div class="question">アパートやマンションでも使えますか？（音漏れについて）</div>
-            <div class="answer">
-                <strong>はい、集合住宅でも安心してお使いいただけます。</strong><br>
-                床や壁への「振動」が極めて少ない構造のため、近隣への音漏れを心配せずにクリアな音を楽しめます。小さな音量でも音が痩せないため、夜間のリスニングにも適しています。
-            </div>
-        </div>
-    </section>
-
-    <div class="category-header active" onclick="toggleCategory('cat1')">① 特徴・ライフスタイル</div>
-    <div id="cat1" class="category-content show">
-        <div class="faq-item">
-            <div class="question">スピーカーの正面（スイートスポット）に座らないと、いい音で聴こえませんか？</div>
-            <div class="answer">
-                <strong>いいえ、部屋のどこにいても同じような良質な音が楽しめます。</strong><br>
-                360度均等に音が広がるため、キッチンにいても、部屋の隅にいても、心地よい音が届きます。リスニングポイントを気にする必要はありません。
-            </div>
-        </div>
-        <div class="faq-item">
-            <div class="question">音楽を流すと、家族の会話やテレビの邪魔になりませんか？</div>
-            <div class="answer">
-                <strong>いいえ、邪魔になりません。</strong><br>
-                音が空間に溶け込むように広がるため、会話を遮ることなく音楽を楽しめます。飲食店などでも「お客様の会話の邪魔にならない」と好評です。
-            </div>
-        </div>
-        <div class="faq-item">
             <div class="question">機械的なデザインが苦手なのですが、インテリアに馴染みますか？</div>
             <div class="answer">
                 <strong>はい、家具やオブジェのように馴染みます。</strong><br>
                 紙や木などの自然素材を使用した円筒形のデザインは、職人のハンドメイドによる温かみがあり、和室・洋室を問わずインテリアの一部としてお楽しみいただけます。
-            </div>
-        </div>
-        <div class="faq-item">
-            <div class="question">どのような音楽ジャンルが合いますか？</div>
-            <div class="answer">
-                ジャズ、クラシック、ボーカル曲、ヒーリング音楽などが特におすすめです。生楽器や人の声の再現性が高く、アコースティックな響きや空間の余韻を美しく表現します。
             </div>
         </div>
     </div>
@@ -353,18 +366,6 @@
                 講演会やイベントなど、広い会場（150㎡以上）やマイクを使用する用途には、カスタムオーダーの<strong>「PA127」</strong>が推奨されます。MS1001よりも径が大きく、より余裕のあるサウンドで、マイク音声入力にも対応しています。
             </div>
         </div>
-        <div class="faq-item">
-            <div class="question">テレビスピーカー「MTVS」とはどのような製品ですか？</div>
-            <div class="answer">
-                40インチ以下のテレビに最適な、テレビ専用のスピーカーです。テレビの音が聞き取りにくい、セリフをはっきり聞きたいというニーズに応えて開発されました。
-            </div>
-        </div>
-        <div class="faq-item">
-            <div class="question">ホームシアターセット「ドコデモ」について教えてください。</div>
-            <div class="answer">
-                5.1chサラウンドをエムズシステムの技術で実現したセットです。リアスピーカーを天井に設置するなど、臨場感あふれるシアター環境を構築できます。
-            </div>
-        </div>
     </div>
 
     <div class="category-header" style="background-color: #555;" onclick="toggleCategory('cat3')">③ 接続・設置・周辺機器</div>
@@ -393,6 +394,13 @@
             <div class="answer">
                 <strong>MS1001シリーズはカラオケには不向きです。</strong>（許容入力15Wのため、過大入力で破損する恐れがあります）。<br>
                 講演会での通常のお話し程度ならMS1001でも十分ですが、本格的なマイク利用や広い会場には「PA127」の使用をおすすめします。
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="question">アパートやマンションでも使えますか？（音漏れについて）</div>
+            <div class="answer">
+                <strong>はい、集合住宅でも安心してお使いいただけます。</strong><br>
+                床や壁への「振動」が極めて少ない構造のため、近隣への音漏れを心配せずにクリアな音を楽しめます。小さな音量でも音が痩せないため、夜間のリスニングにも適しています。
             </div>
         </div>
         <div class="faq-item">
@@ -441,8 +449,9 @@
         var content = document.getElementById(id);
         content.classList.toggle('show');
         
-        // ヘッダーの矢印切り替え
         var headers = document.querySelectorAll('.category-header');
+        // IDに対応する順番のヘッダーを切り替え
+        // ※PICK UP統合により、Category 1が最初のヘッダー(index 0)になります
         if(id === 'cat1') headers[0].classList.toggle('active');
         if(id === 'cat2') headers[1].classList.toggle('active');
         if(id === 'cat3') headers[2].classList.toggle('active');
@@ -523,34 +532,42 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "なぜ、「スピーカー」ではなく「音環境」なのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「音環境は、設計し直せる」と考えているからです。現代において音は空間の質そのもの。私たちは機械を作るだけでなく、人が安らげる「環境そのもの」の提供を目指しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「音のエアコン」とはどういう意味ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "温度を整えるように、音で空間の質を整えるという発想です。エアコンが温度を調整するように、エムズシステムのスピーカーは空間の「音の質」を調え、深呼吸したくなるような空間を作ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "なぜ、現代人は「音」で疲れてしまうのですか？（音環境ストレス）",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "現代の生活は、指向性の強い「方向のある音」で溢れています。これらが無意識に脳へ負荷をかける「音環境ストレス」を引き起こしますが、エムズシステムの音は空間全体に優しく広がり、この緊張を解きほぐします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "音楽を「聴く」以外の使い方はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、「空間を調える」ためにこそお使いください。お香や照明のように空間の居心地を良くするツールとして、読書、食事、睡眠前のリラックスタイムに音を「浴びる」ような体験を提供します。"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "エムズシステムのスピーカーは、長時間のテレワークやBGMでも聴き疲れしませんか？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "はい、聴き疲れしにくいのが最大の特徴です。従来のスピーカーと異なり、音が360度自然に広がるため、鼓膜への圧迫感が少なく、在宅ワークやオフィスのBGMに最適です。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "広いリビングや店舗でも、スピーカー1台で大丈夫ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい、基本的には1台で十分です。MS1001シリーズであれば、6畳の個室からカフェやホールのような広い空間まで、1台で隅々まで豊かな音を行き渡らせることができます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "アパートやマンションなどの集合住宅でも使えますか？音漏れは？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい、集合住宅でも安心してお使いいただけます。床や壁への振動伝達が少ない構造のため音漏れしにくく、小音量でもクリアに聴こえるため夜間の利用にも適しています。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "MS1001シリーズとRS0802の違いは何ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "MS1001シリーズは6畳〜200㎡まで対応する最上位機種で、RS0802は20畳程度までの空間に適した小型モデルです。どちらも音の広がり方は共通しています。"
       }
     }
     /* 全項目を網羅しています */
